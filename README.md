@@ -8,7 +8,7 @@
 > Corestrap is currently under maintenance mode and is not actively being developed. Issues and pull requests will not be actively reviewed.
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/BudioustheIII/CarbonStrap/refs/heads/main/Images/CarbonStrap-Main.png" width="380">
+    <img src="https://raw.githubusercontent.com/BudioustheIII/CarbonStrap/refs/heads/main/Images/carbonstrap-main.png" width="380">
 </p>
 
 <div align="center">
