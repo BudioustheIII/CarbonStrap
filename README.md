@@ -1,11 +1,8 @@
-> [!IMPORTANT]
-> Bloxstrap is now known as Corestrap as of November 28th 2026. [Learn more](https://corestrap.app/newsletter/2026-11-28-bloxstrap-is-now-corestrap/)
-
 > [!CAUTION]
-> The only official places to download Corestrap are this GitHub repository and [corestrap.app](https://corestrap.app). Any other websites offering downloads or claiming to be us are not us.
+> The only official places to download Carbonstrap are this GitHub repository and [corestrap.app](https://corestrap.app). Any other websites offering downloads or claiming to be us are not us.
 
 > [!IMPORTANT]
-> Corestrap is currently under maintenance mode and is not actively being developed. Issues and pull requests will not be actively reviewed.
+> Carbonstrap is brand new and needs improvements, Any sort of contribution are accepted!
 
 <p align="center">
     <img src="https://raw.githubusercontent.com/BudioustheIII/CarbonStrap/refs/heads/main/Images/carbonstrap-main.png" width="380">
@@ -23,7 +20,7 @@
 
 ----
 
-Corestrap (formerly known as Bloxstrap) is a third-party replacement for the standard Roblox bootstrapper, providing additional useful features and improvements.
+Carbonstrap is a third-party replacement for the standard Roblox bootstrapper, providing additional useful features and improvements.
 
 - [Frequently Asked Questions](https://corestrap.app/faq)
 - [Wiki](https://corestrap.app/wiki)
@@ -31,13 +28,13 @@ Corestrap (formerly known as Bloxstrap) is a third-party replacement for the sta
 
 ## Download and Install
 
-You can download Corestrap from our website at [corestrap.app](https://corestrap.app). Alternatively, you can download directly from the [releases published here](https://github.com/selvoxel/corestrap/releases/latest).
+You can download Carbonstrap from our website at [corestrap.app](https://corestrap.app). Alternatively, you can download directly from the [releases published here](https://github.com/selvoxel/corestrap/releases/latest).
 
 ## Development and building
 
-All information for developing Corestrap is available at [https://corestrap.app/wiki/developers/building-from-source/](https://corestrap.app/wiki/developers/building-from-source/).
+All information for developing Carbonstrap is available at [https://corestrap.app/wiki/developers/building-from-source/](https://corestrap.app/wiki/developers/building-from-source/).
 
-Corestrap's code is permissively licensed under the MIT license, and is designed for ease of adaptability to custom projects (well that was the original intention years ago, good luck with it in practice :P).
+Carbonstrap's code is permissively licensed under the GNU General Public License v3.0 license, and is free to fork/use for your own apps! :D
 
 ## Code
 
@@ -60,8 +57,8 @@ Corestrap uses the [WPF UI](https://github.com/lepoco/wpfui) library for the use
 [repo-latest]: https://github.com/BudioustheIII/CarbonStrap/releases/latest
 [repo-stars]: https://github.com/BudioustheIII/CarbonStrap/stargazers
 
-[crowdin-project]: https://crowdin.com/project/bloxstrap
-[discord-invite]:  https://discord.gg/nKjV3mGq6R
+[crowdin-project]: https://a
+[discord-invite]:  https://b
 [tenor-gif]:       https://media.tenor.com/FIkSGbGycmAAAAAd/manly-roblox.gif
 
 ## Code signing policy
