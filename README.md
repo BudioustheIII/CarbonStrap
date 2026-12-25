@@ -14,12 +14,10 @@
 <div align="center">
 
 [![License][shield-repo-license]][repo-license]
-[![GitHub Workflow Status][shield-repo-workflow]][repo-actions]
-[![Crowdin][shield-crowdin-status]][crowdin-project]
+[![Build][shield-repo-workflow]][repo-actions]
 [![Downloads][shield-repo-releases]][repo-releases]
 [![Version][shield-repo-latest]][repo-latest]
-[![Discord][shield-discord-server]][discord-invite]
-[![lol][shield-tenor-meme]][tenor-gif]
+[![Stars][shield-repo-stars]][repo-stars]
 
 </div>
 
@@ -46,19 +44,21 @@ Corestrap's code is permissively licensed under the MIT license, and is designed
 Corestrap uses the [WPF UI](https://github.com/lepoco/wpfui) library for the user interface design; we currently use and maintain our own (very outdated) fork at [selvoxel/wpfui](https://github.com/selvoxel/wpfui).
 
 
-[shield-repo-license]:  https://img.shields.io/github/license/selvoxel/corestrap
-[shield-repo-workflow]: https://img.shields.io/github/actions/workflow/status/selvoxel/corestrap/ci-release.yml?branch=main&label=builds
-[shield-repo-releases]: https://img.shields.io/github/downloads/selvoxel/corestrap/latest/total?color=981bfe
-[shield-repo-latest]:   https://img.shields.io/github/v/release/selvoxel/corestrap?color=7a39fb
+[shield-repo-license]: https://img.shields.io/github/license/BudioustheIII/CarbonStrap?style=flat-square
+[shield-repo-workflow]: https://img.shields.io/github/actions/workflow/status/BudioustheIII/CarbonStrap/ci.yml?style=flat-square
+[shield-repo-releases]: https://img.shields.io/github/downloads/BudioustheIII/CarbonStrap/latest/total?style=flat-square
+[shield-repo-latest]: https://img.shields.io/github/v/release/BudioustheIII/CarbonStrap?style=flat-square
+[shield-repo-stars]: https://img.shields.io/github/stars/BudioustheIII/CarbonStrap?style=flat-square
 
 [shield-crowdin-status]: https://badges.crowdin.net/bloxstrap/localized.svg
 [shield-discord-server]: https://img.shields.io/discord/1099468797410283540?logo=discord&logoColor=white&label=discord&color=4d3dff
 [shield-tenor-meme]:     https://img.shields.io/badge/mom_made-pizza_rolls-orange
 
-[repo-license]:  https://github.com/selvoxel/corestrap/blob/main/LICENSE
-[repo-actions]:  https://github.com/selvoxel/corestrap/actions
-[repo-releases]: https://github.com/selvoxel/corestrap/releases
-[repo-latest]:   https://github.com/selvoxel/corestrap/releases/latest
+[repo-license]: https://github.com/BudioustheIII/CarbonStrap/blob/main/LICENSE
+[repo-actions]: https://github.com/BudioustheIII/CarbonStrap/actions
+[repo-releases]: https://github.com/BudioustheIII/CarbonStrap/releases
+[repo-latest]: https://github.com/BudioustheIII/CarbonStrap/releases/latest
+[repo-stars]: https://github.com/BudioustheIII/CarbonStrap/stargazers
 
 [crowdin-project]: https://crowdin.com/project/bloxstrap
 [discord-invite]:  https://discord.gg/nKjV3mGq6R
