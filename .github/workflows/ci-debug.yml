@@ -5,26 +5,24 @@ jobs:
   build:
     runs-on: windows-latest
 
+    env:
+      CommitHash: ${{ github.sha }}
+      CommitRef: ${{ github.ref_type }}/${{ github.ref_name }}
+
     steps:
     - uses: actions/checkout@v6
-      with:
-        submodules: true
 
-    - uses: actions/setup-dotnet@v5
-      with:
-        dotnet-version: '6.0.x'
+    - name: Update Rust
+      run: rustup update stable --no-self-update
 
-    - name: Restore dependencies
-      run: dotnet restore
+    - name: Test
+      run: cargo test --locked
 
     - name: Build
-      run: dotnet build --no-restore
-
-    - name: Publish
-      run: dotnet publish -p:PublishSingleFile=true -p:CommitHash=${{ github.sha }} -p:CommitRef=${{ github.ref_type }}/${{ github.ref_name }} -r win-x64 -c Debug --self-contained false .\Bloxstrap\Bloxstrap.csproj
+      run: cargo build --locked
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v7
       with:
-        name: Corestrap (Debug) (${{ github.sha }})
-        path: .\Bloxstrap\bin\Debug\net6.0-windows\win-x64\publish\*
+        name: CarbonStrap (Debug) (${{ github.sha }})
+        path: target/debug/CarbonStrap.exe

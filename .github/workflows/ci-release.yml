@@ -8,30 +8,25 @@ jobs:
     outputs:
       artifact-id: ${{ steps.upload-artifact.outputs.artifact-id }}
 
+    env:
+      CommitHash: ${{ github.sha }}
+      CommitRef: ${{ github.ref_type }}/${{ github.ref_name }}
+
     steps:
     - uses: actions/checkout@v6
-      with:
-        submodules: true
 
-    - uses: actions/setup-dotnet@v5
-      with:
-        dotnet-version: '6.0.x'
-
-    - name: Restore dependencies
-      run: dotnet restore
+    - name: Update Rust
+      run: rustup update stable --no-self-update
 
     - name: Build
-      run: dotnet build -c Release --no-restore
-
-    - name: Publish
-      run: dotnet publish -p:PublishSingleFile=true -p:CommitHash=${{ github.sha }} -p:CommitRef=${{ github.ref_type }}/${{ github.ref_name }} -r win-x64 -c Release --self-contained false .\Bloxstrap\Bloxstrap.csproj
+      run: cargo build --release --locked
 
     - name: Upload Artifact
       id: upload-artifact
       uses: actions/upload-artifact@v7
       with:
-        name: Corestrap (Release) (${{ github.sha }})
-        path: .\Bloxstrap\bin\Release\net6.0-windows\win-x64\publish\*
+        name: CarbonStrap (Release) (${{ github.sha }})
+        path: target/release/CarbonStrap.exe
 
   release:
     needs: build
@@ -52,14 +47,14 @@ jobs:
           output-artifact-directory: 'release'
 
       - name: Rename binaries
-        run: mv release/Corestrap.exe Corestrap-${{ github.ref_name }}.exe
+        run: mv release/CarbonStrap.exe CarbonStrap-${{ github.ref_name }}.exe
 
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
           draft: true
-          files: Corestrap-${{ github.ref_name }}.exe
-          name: Corestrap ${{ github.ref_name }}
+          files: CarbonStrap-${{ github.ref_name }}.exe
+          name: CarbonStrap ${{ github.ref_name }}
 
   release-test:
     needs: build
@@ -80,11 +75,11 @@ jobs:
           output-artifact-directory: 'release'
 
       - name: Rename binaries
-        run: mv release/Corestrap.exe Corestrap-${{ github.ref_name }}.exe
+        run: mv release/CarbonStrap.exe CarbonStrap-${{ github.ref_name }}.exe
 
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
           draft: true
-          files: Corestrap-${{ github.ref_name }}.exe
-          name: Corestrap ${{ github.ref_name }}
+          files: CarbonStrap-${{ github.ref_name }}.exe
+          name: CarbonStrap ${{ github.ref_name }}
