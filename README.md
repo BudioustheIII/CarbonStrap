@@ -9,7 +9,6 @@
 
 <p align="center">
     <img src="https://raw.githubusercontent.com/BudioustheIII/CarbonStrap/refs/heads/main/Images/CarbonStrap-Main.png" width="380">
-    <img src="https://raw.githubusercontent.com/BudioustheIII/CarbonStrap/refs/heads/main/Images/CarbonStrap-Main.png" width="380">
 </p>
 
 <div align="center">
