@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarbonStrap</title>
+<meta name="description" content="A replacement for the standard Roblox bootstrapper on Windows, with mods, launch styles, version control and Discord Rich Presence. Free and open source.">
+<meta name="theme-color" content="#181818">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CarbonStrap">
+<meta property="og:description" content="A replacement for the standard Roblox bootstrapper on Windows. Free and open source.">
+<meta property="og:url" content="https://itsbud.is-a.dev/CarbonStrap/">
+<meta property="og:image" content="https://itsbud.is-a.dev/CarbonStrap/img/preview.png">
+<link rel="canonical" href="https://itsbud.is-a.dev/CarbonStrap/">
+<link rel="icon" type="image/png" href="img/icon.png">
+<style>
+/* Colours and shapes come from the app: assets/theme_colors.txt */
+:root {
+  color-scheme: dark;
+  --page: #181818;
+  --window: #0a0a0a;
+  --line: #2e2e2e;
+  --text: #fff;
+  --soft: #bdbdbd;
+  --accent: #3dabff;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+h1, h2 {
+  margin: 0;
+  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font-weight: 600;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(32px, 4.6vw, 46px); line-height: 1.12; letter-spacing: -.015em; }
+h2 { font-size: 28px; line-height: 1.2; letter-spacing: -.01em; }
+p { margin: 0; }
+main { overflow-x: clip; }
+
+.wrap { width: min(1000px, 100% - 40px); margin-inline: auto; }
+.section { padding-top: 104px; }
+.intro { max-width: 600px; margin-top: 10px; color: var(--soft); }
+
+/* Header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 22px; }
+.top img { width: 133px; }
+.top nav { display: flex; gap: 4px; margin-right: -12px; }
+.top nav a { padding: 10px 12px; border-radius: 4px; color: var(--soft); }
+.top nav a:hover { background: #242424; color: var(--text); text-decoration: none; }
+
+/* First screen */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 408px; align-items: center; gap: 48px; padding-block: 48px 64px; }
+.hero p { max-width: 480px; margin-top: 18px; color: var(--soft); font-size: 17px; }
+/* the picture has 24px of shadow on each side */
+.hero img { justify-self: end; max-width: none; margin-right: -24px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
+.button {
+  display: inline-block; padding: 10px 20px; border: 1px solid transparent; border-radius: 4px;
+  background: var(--accent); color: #000; font-weight: 600;
+}
+.button:hover { background: #63bcff; text-decoration: none; }
+.button.plain { border-color: #3a3a3a; background: #232323; color: var(--text); font-weight: 400; }
+.button.plain:hover { background: #2c2c2c; }
+.hero .needs { margin-top: 16px; font-size: 14px; }
+
+/* Settings window: the buttons lie on top of the menu in the picture */
+.window { position: relative; overflow: hidden; border: 1px solid #333; border-radius: 8px; background: var(--window); box-shadow: 0 24px 60px rgb(0 0 0 / .45); }
+.window img { width: 100%; }
+.menu button {
+  position: absolute; left: 1.2%; top: var(--y); width: 16%; height: 4.615%;
+  padding: 0; border: 0; border-radius: 4px; background: none; color: transparent; font-size: 0; cursor: pointer;
+}
+.menu button:hover { background: rgb(255 255 255 / .06); }
+.menu button[aria-pressed=true] { background: none; }
+.menu button:focus-visible { outline-offset: -2px; }
+.caption { margin-top: 14px; color: var(--soft); font-size: 14px; }
+
+/* Features */
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; margin: 36px 0 0; }
+.features dt { font-weight: 600; }
+.features dd { margin: 4px 0 0; color: var(--soft); font-size: 15px; }
+
+/* Launch styles */
+.styles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 32px; margin: 36px 0 0; padding: 0; list-style: none; }
+.styles li { grid-column: span 2; display: flex; flex-direction: column; justify-content: flex-end; }
+.styles li.wide { grid-column: span 3; }
+.styles img { width: 100%; border-radius: 8px; box-shadow: 0 0 0 1px #333; }
+.styles span { margin-top: 12px; color: var(--soft); font-size: 14px; }
+
+/* Download */
+.file { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 32px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 6px; background: #1f1f1f; }
+.file strong { font-weight: 600; }
+.file p { color: var(--soft); font-size: 15px; }
+.file .button { flex: none; }
+.notes { margin-top: 40px; }
+.notes details { border-bottom: 1px solid var(--line); }
+.notes summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 15px 0; cursor: pointer; list-style: none; }
+.notes summary::-webkit-details-marker { display: none; }
+.notes summary::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin: -4px 6px 0 0;
+  border: solid var(--soft); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+.notes details[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+.notes details p { max-width: 640px; padding-bottom: 18px; color: var(--soft); }
+
+footer { margin-top: 104px; padding-block: 28px 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
+footer p + p { margin-top: 6px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 28px 48px; }
+  .hero img { justify-self: start; max-width: calc(100% + 48px); margin: 0 0 0 -24px; }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .styles { gap: 32px 20px; }
+  .section { padding-top: 80px; }
+  footer { margin-top: 80px; }
+}
+
+/* Phones: the menu in the picture is too small to press, so it becomes a row above it */
+@media (max-width: 700px) {
+  .window { overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .window .view { overflow: hidden; border: 1px solid #333; border-radius: 8px; }
+  .window .view img { width: 121.5%; max-width: none; margin-left: -21.5%; }
+  .menu { display: flex; gap: 4px; margin: 0 -20px 12px; padding: 2px 20px; overflow-x: auto; scrollbar-width: none; }
+  .menu::-webkit-scrollbar { display: none; }
+  .menu button { position: static; flex: none; width: auto; height: 44px; padding: 0 14px; color: var(--soft); font: inherit; font-size: 15px; }
+  .menu button[aria-pressed=true] { background: #2a2a2a; color: var(--text); }
+}
+@media (max-width: 560px) {
+  .top nav a.extra { display: none; }
+  .features { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .styles li, .styles li.wide { grid-column: 1 / -1; align-items: flex-start; }
+  .styles img { width: auto; }
+  .file { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a href="#top" id="top"><img src="img/logo.webp" width="640" height="130" alt="CarbonStrap"></a>
+  <nav aria-label="Page">
+    <a class="extra" href="#features">Features</a>
+    <a class="extra" href="#styles">Styles</a>
+    <a href="#download">Download</a>
+    <a href="https://github.com/BudioustheIII/CarbonStrap">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>A custom Roblox launcher for Windows</h1>
+      <p>CarbonStrap replaces the program that updates and starts Roblox when you press Play. It adds mods, launch styles and control over which version you run, and it does not modify the running game.</p>
+      <div class="actions">
+        <a class="button" href="./public/CarbonStrap.exe" download>Download for Windows</a>
+        <a class="button plain" href="https://github.com/BudioustheIII/CarbonStrap">View source</a>
+      </div>
+      <p class="needs">Free and open source. Needs 64-bit Windows 10 or later.</p>
+    </div>
+    <img src="img/loading.webp" width="408" height="384" alt="The CarbonStrap loading screen, listing each step of a launch. The current step is applying Roblox modifications, at 42%.">
+  </section>
+
+  <section class="wrap" aria-label="The settings window">
+    <div class="window">
+      <div class="menu" id="menu" role="group" aria-label="Settings page to show" hidden></div>
+      <div class="view"><img id="shot" src="img/settings-integrations.webp" width="2000" height="1560" alt="CarbonStrap settings, Integrations page"></div>
+    </div>
+    <p class="caption" id="hint" hidden>This is the settings window. Use the menu to look at the other pages.</p>
+  </section>
+
+  <section class="wrap section" id="features">
+    <h2>What it adds</h2>
+    <dl class="features">
+      <div><dt>Mods</dt><dd>Use your own font, older cursors, sounds and emoji, or any file from your mods folder.</dd></div>
+      <div><dt>Versions</dt><dd>Stay on a certain version of Roblox or Studio, choose a channel, or download a build to a folder.</dd></div>
+      <div><dt>Engine settings</dt><dd>Change graphics options such as anti-aliasing and texture quality.</dd></div>
+      <div><dt>Fast flag editor</dt><dd>Add, search, import and export FastFlags. Roblox ignores most of them in the player, but not in Studio.</dd></div>
+      <div><dt>Activity tracking</dt><dd>See which game and server you are in, and rejoin earlier ones.</dd></div>
+      <div><dt>Discord Rich Presence</dt><dd>Show the game you are playing on your Discord profile.</dd></div>
+      <div><dt>Custom integrations</dt><dd>Start other programs together with Roblox.</dd></div>
+      <div><dt>Roblox Studio</dt><dd>Studio can be managed and launched the same way.</dd></div>
+      <div><dt>One small app</dt><dd>Written in Rust as a single exe. It does not need .NET or any other runtime.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap section" id="styles">
+    <h2>Choose what you see at launch</h2>
+    <p class="intro">Nine styles are built in, including the windows Roblox used years ago. You can also make your own in XML with the theme editor.</p>
+    <ul class="styles">
+      <li class="wide"><img loading="lazy" src="img/style-carbonstrap.webp" width="1000" height="560" alt="Launch window with a large centred icon above a blue progress bar"><span>CarbonStrap</span></li>
+      <li class="wide"><img loading="lazy" src="img/style-2014.webp" width="520" height="320" alt="Dark launch window with a centred icon and a green progress bar"><span>Roblox, around 2014</span></li>
+      <li><img loading="lazy" src="img/style-2011.webp" width="362" height="162" alt="Light Windows dialog with a small icon beside a green progress bar"><span>Legacy, 2011 to 2014</span></li>
+      <li><img loading="lazy" src="img/style-2008.webp" width="311" height="153" alt="Light Windows dialog with a green progress bar and no icon"><span>Legacy, 2008 to 2011</span></li>
+      <li><img loading="lazy" src="img/style-vista.webp" width="350" height="158" alt="Windows Vista style dialog with a blue heading and a green progress bar"><span>Vista, 2008 to 2011</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap section" id="download">
+    <h2>Download</h2>
+    <p class="intro">CarbonStrap is one file that installs itself. It is set up for your user account only and does not need administrator rights.</p>
+    <div class="file">
+      <div><strong>CarbonStrap.exe</strong><p>15 MB. Open it, choose the folder and shortcuts, and you are done.</p></div>
+      <a class="button" href="./public/CarbonStrap.exe" download>Download</a>
+    </div>
+
+    <div class="notes">
+      <details><summary>Windows shows a SmartScreen warning</summary><p>The file is not signed, so Windows does not know it yet. Make sure you downloaded it from this page before you continue.</p></details>
+      <details><summary>Does it bring over my Bloxstrap settings?</summary><p>No. Settings from Bloxstrap or Corestrap are not imported. CarbonStrap uses its own folder.</p></details>
+      <details><summary>Does it collect anything?</summary><p>Anonymous usage statistics are on by default and go to corestrap.app. You can turn them off during setup or later in the settings.</p></details>
+      <details><summary>How do I remove it?</summary><p>Open Installed apps in the Windows settings and uninstall CarbonStrap there.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>CarbonStrap is a Rust port of <a href="https://github.com/selvoxel/corestrap">Corestrap</a>, which is based on <a href="https://github.com/bloxstraplabs/bloxstrap">Bloxstrap</a>. Available under the <a href="https://github.com/BudioustheIII/CarbonStrap/blob/main/LICENSE">GNU GPL v3.0</a>.</p>
+    <p>Not affiliated with or endorsed by Roblox Corporation.</p>
+  </div>
+</footer>
+
+<script>
+{
+  // Name, picture, and top edge of the menu item in the 1000 x 780 window
+  const pages = [
+    ['Integrations', 'integrations', 44],
+    ['Bootstrapper', 'bootstrapper', 84],
+    ['Deployment', 'deployment', 124],
+    ['Mods', 'mods', 164],
+    ['Engine Settings', 'engine-settings', 204],
+    ['Fast Flag Editor', 'fast-flag-editor', 244],
+    ['Appearance', 'appearance', 284],
+    ['Shortcuts', 'shortcuts', 324],
+    ['CarbonStrap', 'carbonstrap', 639],
+  ];
+  const menu = document.getElementById('menu');
+  const shot = document.getElementById('shot');
+  const source = file => `img/settings-${file}.webp`;
+  let wanted = 0;
+
+  const show = async index => {
+    wanted = index;
+    [...menu.children].forEach((b, i) => b.setAttribute('aria-pressed', i === index));
+    const next = new Image();
+    next.src = source(pages[index][1]);
+    try { await next.decode(); } catch { /* the picture itself shows the problem */ }
+    // another page may have been chosen while this one was loading
+    if (wanted !== index) return;
+    shot.src = next.src;
+    shot.alt = `CarbonStrap settings, ${pages[index][0]} page`;
+  };
+
+  pages.forEach(([name, file, top], index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = name;
+    button.style.setProperty('--y', `${top / 7.8}%`);
+    button.setAttribute('aria-pressed', index === 0);
+    button.addEventListener('click', () => show(index));
+    button.addEventListener('pointerenter', () => { new Image().src = source(file); }, { once: true });
+    menu.append(button);
+  });
+  menu.hidden = false;
+  document.getElementById('hint').hidden = false;
+}
+</script>
+</body>
+</html>
